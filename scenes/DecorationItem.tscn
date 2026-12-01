@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/cake/decoration_item.gd" id="1_deco"]
+
+[node name="DecorationItem" type="Node2D"]
+script = ExtResource("1_deco")

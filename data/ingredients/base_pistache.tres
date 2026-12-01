@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="IngredientData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ingredient_data.gd" id="1_ing"]
+
+[resource]
+script = ExtResource("1_ing")
+id = &"base_pistache"
+display_name = "Pistache"
+category = 0
+color = Color(0.66, 0.8, 0.45, 1)
+secondary_color = Color(1, 0.97, 0.9, 1)
+shape = 0
+size_scale = 1.0
+unlock_reputation = 35
+sort_order = 5

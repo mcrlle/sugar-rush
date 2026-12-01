@@ -1,0 +1,235 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/OrderUI.tscn" id="2_order"]
+[ext_resource type="PackedScene" path="res://scenes/Cake.tscn" id="3_cake"]
+[ext_resource type="Script" path="res://scripts/systems/order_manager.gd" id="4_manager"]
+[ext_resource type="PackedScene" path="res://scenes/ResultPopup.tscn" id="5_popup"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.91, 0.88, 1)
+
+[node name="Counter" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -400.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.93, 0.76, 0.66, 1)
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 96.0
+grow_horizontal = 2
+
+[node name="HBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="TitleLabel" type="Label" parent="TopBar/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.35, 0.5, 1)
+theme_override_font_sizes/font_size = 44
+text = "Sugar Rush"
+
+[node name="Spacer" type="Control" parent="TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CoinsLabel" type="Label" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.52, 0.05, 1)
+text = "Moedas: 0"
+
+[node name="ReputationLabel" type="Label" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reputação: 0"
+
+[node name="ServedLabel" type="Label" parent="TopBar/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clientes: 0"
+
+[node name="CakeArea" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 500.0
+offset_top = 110.0
+offset_right = -330.0
+offset_bottom = -330.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Cake" parent="CakeArea" instance=ExtResource("3_cake")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="OrderUI" parent="." instance=ExtResource("2_order")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 24.0
+offset_top = 116.0
+offset_right = 484.0
+offset_bottom = 516.0
+
+[node name="ActionPanel" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = 130.0
+offset_right = -24.0
+offset_bottom = -340.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 2
+
+[node name="UndoButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+focus_mode = 0
+text = "Desfazer"
+
+[node name="ClearButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+focus_mode = 0
+text = "Limpar"
+
+[node name="DeliverButton" type="Button" parent="ActionPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.2, 0.55, 0.3, 1)
+theme_override_colors/font_hover_color = Color(0.2, 0.55, 0.3, 1)
+theme_override_colors/font_pressed_color = Color(0.15, 0.45, 0.25, 1)
+theme_override_font_sizes/font_size = 42
+text = "Entregar Bolo"
+
+[node name="BottomBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -316.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="BottomBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Tabs" type="HBoxContainer" parent="BottomBar/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BasesTab" type="Button" parent="BottomBar/VBox/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 76)
+layout_mode = 2
+text = "Massas"
+
+[node name="ToppingsTab" type="Button" parent="BottomBar/VBox/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 76)
+layout_mode = 2
+text = "Coberturas"
+
+[node name="DecorationsTab" type="Button" parent="BottomBar/VBox/Tabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 76)
+layout_mode = 2
+text = "Decorações"
+
+[node name="PaletteHint" type="Label" parent="BottomBar/VBox/Tabs"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6, 0.42, 0.48, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PaletteScroll" type="ScrollContainer" parent="BottomBar/VBox"]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="Palette" type="HBoxContainer" parent="BottomBar/VBox/PaletteScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Toast" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -410.0
+offset_bottom = -340.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.75, 0.25, 0.4, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OrderManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_manager")
+
+[node name="ResultPopup" parent="." instance=ExtResource("5_popup")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="DragLayer" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 10

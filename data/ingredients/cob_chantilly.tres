@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="IngredientData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ingredient_data.gd" id="1_ing"]
+
+[resource]
+script = ExtResource("1_ing")
+id = &"cob_chantilly"
+display_name = "Chantilly"
+category = 1
+color = Color(1, 0.98, 0.94, 1)
+secondary_color = Color(0.92, 0.9, 0.86, 1)
+shape = 0
+size_scale = 1.0
+unlock_reputation = 0
+sort_order = 1

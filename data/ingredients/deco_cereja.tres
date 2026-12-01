@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="IngredientData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ingredient_data.gd" id="1_ing"]
+
+[resource]
+script = ExtResource("1_ing")
+id = &"deco_cereja"
+display_name = "Cerejas"
+category = 2
+color = Color(0.8, 0.05, 0.12, 1)
+secondary_color = Color(0.3, 0.55, 0.2, 1)
+shape = 5
+size_scale = 0.9
+unlock_reputation = 20
+sort_order = 5
